@@ -1,0 +1,521 @@
+/* Genel Sıfırlama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif; /* Vestel'in kurumsal yapısına uygun sade bir font */
+    padding-top: 20px; /* Uyarı şeridinin içeriği kapatmaması için */
+}
+
+/* Zorunlu Üst Uyarı Alanı */
+.zorunlu-uyari {
+    height: 20px;
+    background-color: red;
+    color: white;
+    text-align: center;
+    font-size: 12px;
+    line-height: 20px; /* Metni dikeyde ortalar */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+/* Sayfa içeriklerini ortalamak için genel taşıyıcı (Container) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between; /* Logo sola, menü sağa yaslanır */
+    align-items: center; /* Dikeyde tam ortalar */
+}
+
+/* Header Arka Planı ve Boşluklar */
+.site-header {
+    background-color: #ffffff;
+    padding: 20px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Alt kısma hafif bir gölge ekler */
+}
+
+/* Logo Stili */
+.logo a {
+    text-decoration: none;
+}
+
+.logo h1 {
+    color: #E20613; /* Vestel kırmızısı */
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* Menü Listesi */
+.ana-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 30px; /* Linkler arası boşluk */
+}
+
+/* Menü Linkleri */
+.ana-menu ul li a {
+    text-decoration: none;
+    color: #333333;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+/* Mouse ile üzerine gelindiğinde ve aktif sayfada renk değişimi */
+.ana-menu ul li a:hover, 
+.ana-menu ul li a.aktif {
+    color: #E20613; 
+}
+/* Hero / Sayfa Başlık Alanı */
+.hero-alani {
+    /* İleride görsel eklemek için alttaki satırın başındaki ve sonundaki slash-yıldız işaretlerini kaldırabilirsin */
+    /* background-image: url('../images/hero-arkaplan.jpg'); */
+    background-color: #1a1a1a; /* Görsel eklenene kadar koyu gri arka plan */
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    height: 400px;
+    display: flex;
+    align-items: center; /* İçeriği dikeyde ortalar */
+}
+
+.hero-icerik {
+    flex-direction: column; /* İçerikleri alt alta dizer */
+    align-items: flex-start; /* İçerikleri sola yaslar */
+    max-width: 600px; /* Metnin çok fazla uzamasını engeller */
+    margin: 0; /* Container marginini ezer, solda kalmasını sağlar */
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+.hero-alani h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-alani p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Hero Butonu */
+.hero-buton {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.hero-buton:hover {
+    background-color: #E20613; /* Vestel kırmızısı */
+    border-color: #E20613;
+}
+/* Ana İçerik İçin Dikey Hizalama Sınıfı */
+.icerik-dikey {
+    flex-direction: column;
+    padding: 60px 20px;
+}
+
+/* Hizmetler Alanı Genel Ayarlar */
+.hizmetler-alani {
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.bolum-basligi h2 {
+    font-size: 32px;
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+.bolum-basligi p {
+    font-size: 16px;
+    color: #666666;
+    margin-bottom: 50px;
+}
+
+/* Kartların Taşıyıcısı (Grid Sistemi ile Yan Yana Dizme) */
+.hizmet-kartlari {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 eşit sütun oluşturur */
+    gap: 30px; /* Kartlar arası boşluk */
+    width: 100%;
+}
+
+/* Tekil Kart Tasarımı */
+.kart {
+    background-color: #ffffff;
+    padding: 40px 20px;
+    border-radius: 8px; /* Köşeleri hafif yuvarlatır */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Hafif gölge */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Mouse ile kartın üzerine gelince hafif yukarı kalkma efekti */
+.kart:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.kart .ikon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.kart h3 {
+    font-size: 20px;
+    color: #333333;
+    margin-bottom: 15px;
+}
+
+.kart p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.kart a {
+    color: #E20613; /* Vestel Kırmızısı */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.kart a:hover {
+    text-decoration: underline;
+}
+/* --- 5. İSTATİSTİKLER ALANI --- */
+.istatistikler-alani {
+    background-color: #f0f0f0; 
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+}
+
+.istatistik-grid {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.istatistik-kutu {
+    flex: 1;
+}
+
+.istatistik-ikon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.istatistik-kutu h3 {
+    font-size: 28px;
+    color: #333333;
+    margin-bottom: 5px;
+}
+
+.istatistik-kutu p {
+    color: #666666;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* --- 6. FOOTER ALANI --- */
+.site-footer {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 60px 0 20px 0;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 40px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.footer-sutun {
+    flex: 1;
+}
+
+.footer-sutun h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.footer-sutun p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cccccc;
+    margin-bottom: 10px;
+}
+
+.footer-sutun ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-sutun ul li {
+    margin-bottom: 10px;
+}
+
+.footer-sutun ul li a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-sutun ul li a:hover {
+    color: #E20613; /* Vestel Kırmızısı */
+}
+
+.footer-alt {
+    text-align: center;
+    border-top: 1px solid #333333;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #888888;
+}
+/* --- 7. İLETİŞİM SAYFASI ALANI --- */
+.iletisim-alani {
+    padding: 40px 0 80px 0;
+    background-color: #ffffff;
+}
+
+.iletisim-kapsayici {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.iletisim-bilgileri {
+    flex: 1;
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 8px;
+    border-left: 5px solid #E20613; /* Vestel kırmızısı vurgu */
+}
+
+.iletisim-bilgileri h3 {
+    margin-bottom: 20px;
+    color: #333333;
+}
+
+.iletisim-bilgileri p {
+    margin-bottom: 15px;
+    color: #555555;
+    line-height: 1.6;
+}
+
+.iletisim-formu {
+    flex: 2;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.form-grup {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.form-grup label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333333;
+    font-size: 14px;
+}
+
+.form-grup input,
+.form-grup textarea {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.form-grup input:focus,
+.form-grup textarea:focus {
+    outline: none;
+    border-color: #E20613;
+}
+
+.gonder-buton {
+    background-color: #E20613;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.gonder-buton:hover {
+    background-color: #b3000b; /* Daha koyu kırmızı */
+}
+
+.form-uyari-mesaji {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+}
+/* --- 8. HAKKIMIZDA VE KURUMSAL SAYFALARI --- */
+.hakkimizda-alani, 
+.kurumsal-alani {
+    padding: 60px 20px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.kurumsal-alani {
+    background-color: #f9f9f9; /* Kurumsal sayfası için hafif gri arka plan */
+}
+
+/* İçerik metinlerinin genel ayarı */
+.icerik-metni {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+    line-height: 1.8;
+    color: #555555;
+    font-size: 16px;
+}
+
+/* İçerik içindeki alt başlıklar */
+.icerik-metni h3 {
+    color: #E20613; /* Vestel kırmızısı */
+    margin-bottom: 10px;
+    margin-top: 25px;
+    font-size: 22px;
+}
+/* Hero / Sayfa Başlık Alanı */
+.hero-alani {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../images/hero-arkaplan.avif');
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    height: 400px;
+    display: flex;
+    align-items: center;
+}
+/* --- ÖNE ÇIKAN ÜRÜN ALANI --- */
+.one-cikan-urun {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    margin-bottom: 50px; /* Kartlarla arasına boşluk bırakır */
+    text-align: left;
+}
+
+.urun-gorseli {
+    flex: 1;
+}
+
+.urun-gorseli img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Resmi bozmadan kaba oturtur */
+    display: block;
+}
+
+.urun-metni {
+    flex: 1;
+    padding: 40px;
+}
+/* --- HEADER VE LOGO ANİMASYONLARI --- */
+.site-header {
+    background-color: #ffffff;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 20px;
+    z-index: 999;
+    transition: padding 0.3s ease; /* Header kaydırıldığında yumuşak geçiş yapar */
+}
+
+/* Logonun kapsayıcısını ayarlıyoruz ki içindekiler üst üste binebilsin */
+.logo a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    height: 35px; /* Sabit yükseklik */
+}
+
+/* Bizim yazdığımız büyük yazı */
+.buyuk-yazi {
+    color: #E20613;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform-origin: left center; /* Küçülürken sol tarafa (V harfine) doğru küçülür */
+}
+
+/* Küçük V logosu (Başlangıçta VESTEL'in V'si hizasında, küçük ve şeffaf) */
+.kucuk-logo {
+    position: absolute;
+    left: 0;
+    height: 35px;
+    opacity: 0;
+    transform: scale(0.5); /* Başlangıçta yarı boyutunda */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* --- SAYFA KAYDIRILDIĞINDA DEVREYE GİRECEK CLASS (JS İLE EKLENECEK) --- */
+.site-header.scrolled .buyuk-yazi {
+    opacity: 0;
+    transform: scale(0.8); /* Kaybolurken hafifçe küçülür */
+    pointer-events: none; /* Tıklanmayı engeller */
+}
+
+/* Küçük V logosu (Başlangıçta VESTEL'in V'si hizasında, küçük ve şeffaf) */
+.kucuk-logo {
+    position: absolute;
+    left: 0;
+    height: 35px;
+    opacity: 0;
+    transform: scale(0.5); /* Başlangıçta yarı boyutunda */
+    transform-origin: left center; /* Tam soldan, V harfinin olduğu noktadan büyümeye başlar */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* --- SAYFA KAYDIRILDIĞINDA DEVREYE GİRECEK CLASS --- */
+.site-header.scrolled .kucuk-logo {
+    opacity: 1;
+    transform: scale(1.4); /* Orijinal boyutunun %40'ı kadar daha fazla büyür */
+}
